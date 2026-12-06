@@ -1,0 +1,36 @@
+group: JatekArhaz
+FELHASZNALO = {
+  felhasznalo_id:number, felhasznalonev:string, vezeteknev:string, keresztnev:string, reg_datum:string
+  1, 'pisti99', 'Kiss', 'István', '2025-01-10'
+  2, 'kata_g', 'Nagy', 'Katalin', '2025-02-14'
+}
+FELHASZNALO_EMAIL = {
+  felhasznalo_id:number, email:string
+  1, 'pisti@example.com'
+  2, 'kata@example.com'
+}
+JATEK = {
+  jatek_id:number, cim:string, kiado:string, megjelenes_datum:string, ar:number
+  10, 'Cyber Quest', 'PixelForge', '2024-11-01', 14990
+  20, 'Speed Drift', 'TurboLabs', '2023-06-15', 6990
+}
+MUFAJ = {
+  mufaj_id:number, megnevezes:string
+  1, 'RPG'
+  2, 'Verseny'
+}
+JATEK_MUFAJ = {
+  jatek_id:number, mufaj_id:number
+  10, 1
+  20, 2
+}
+KONYVTAR = {
+  felhasznalo_id:number, jatek_id:number, vasarlas_datum:string, jatekido_ora:number
+  1, 10, '2025-01-12', 24
+  2, 20, '2025-02-20', 8
+}
+ERTEKELES = {
+  ertekeles_id:number, ajanlott:boolean, szoveg:string, datum:string, felhasznalo_id:number, jatek_id:number
+  100, true, 'Szuper sztori', '2025-01-20', 1, 10
+  101, false, 'Rövid kampány', '2025-03-01', 2, 20
+}

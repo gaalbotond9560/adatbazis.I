@@ -1,0 +1,56 @@
+CREATE TABLE FELHASZNALO (
+    felhasznalo_id INT PRIMARY KEY,
+    felhasznalonev VARCHAR(50) NOT NULL,
+    vezeteknev VARCHAR(50) NOT NULL,
+    keresztnev VARCHAR(50) NOT NULL,
+    reg_datum DATE NOT NULL
+);
+
+CREATE TABLE FELHASZNALO_EMAIL (
+    felhasznalo_id INT NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    PRIMARY KEY (felhasznalo_id, email),
+    FOREIGN KEY (felhasznalo_id) REFERENCES FELHASZNALO(felhasznalo_id)
+);
+
+CREATE TABLE JATEK (
+    jatek_id INT PRIMARY KEY,
+    cim VARCHAR(100) NOT NULL,
+    kiado VARCHAR(100) NOT NULL,
+    megjelenes_datum DATE NOT NULL,
+    ar INT NOT NULL
+);
+
+CREATE TABLE MUFAJ (
+    mufaj_id INT PRIMARY KEY,
+    megnevezes VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE JATEK_MUFAJ (
+    jatek_id INT NOT NULL,
+    mufaj_id INT NOT NULL,
+    PRIMARY KEY (jatek_id, mufaj_id),
+    FOREIGN KEY (jatek_id) REFERENCES JATEK(jatek_id),
+    FOREIGN KEY (mufaj_id) REFERENCES MUFAJ(mufaj_id)
+);
+
+CREATE TABLE KONYVTAR (
+    felhasznalo_id INT NOT NULL,
+    jatek_id INT NOT NULL,
+    vasarlas_datum DATE NOT NULL,
+    jatekido_ora INT NOT NULL,
+    PRIMARY KEY (felhasznalo_id, jatek_id),
+    FOREIGN KEY (felhasznalo_id) REFERENCES FELHASZNALO(felhasznalo_id),
+    FOREIGN KEY (jatek_id) REFERENCES JATEK(jatek_id)
+);
+
+CREATE TABLE ERTEKELES (
+    ertekeles_id INT PRIMARY KEY,
+    ajanlott BOOLEAN NOT NULL,
+    szoveg VARCHAR(255),
+    datum DATE NOT NULL,
+    felhasznalo_id INT NOT NULL,
+    jatek_id INT NOT NULL,
+    FOREIGN KEY (felhasznalo_id) REFERENCES FELHASZNALO(felhasznalo_id),
+    FOREIGN KEY (jatek_id) REFERENCES JATEK(jatek_id)
+);
