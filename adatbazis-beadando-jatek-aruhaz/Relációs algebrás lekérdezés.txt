@@ -1,0 +1,7 @@
+1. 	Játékok címe és ára: 			pi cim, ar (JATEK) 										Cyber Quest (14990), Speed Drift (6990)
+2. 	10 000 Ft feletti játékok: 		sigma ar > 10000 (JATEK) 									Cyber Quest (14990)
+3. 	Felhasználók neve: 			pi vezeteknev, keresztnev (FELHASZNALO) 							Kiss István, Nagy Katalin
+4. 	Felhasználók és e-mailjeik:		FELHASZNALO ⋈ FELHASZNALO_EMAIL									pisti99 (pisti@example.com), kata_g (kata@example.com)
+5. 	Játékok és műfajaik: 			pi cim, megnevezes (JATEK ⋈ JATEK_MUFAJ ⋈ MUFAJ) 						Cyber Quest (RPG), Speed Drift (Verseny)
+6. 	'Cyber Quest' birtokosai: 		pi vezeteknev, keresztnev (FELHASZNALO ⋈ KONYVTAR ⋈ (sigma cim = 'Cyber Quest' (JATEK))) 	Kiss István
+7. 	20 óránál többet játszók: 		pi vezeteknev, keresztnev (FELHASZNALO ⋈ (sigma jatekido_ora > 20 (KONYVTAR)))	 		Kiss István
