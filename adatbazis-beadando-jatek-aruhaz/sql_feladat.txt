@@ -1,0 +1,7 @@
+1. 	Játékok címe és ára: 		SELECT cim, ar FROM JATEK;  															Cyber Quest (14990), Speed Drift (6990)
+2. 	10 000 Ft feletti játékok: 	SELECT cim, ar FROM JATEK WHERE ar > 10000;` → 													Cyber Quest (14990)
+3. 	Felhasználók neve: 		SELECT vezeteknev, keresztnev FROM FELHASZNALO;` → 												Kiss István, Nagy Katalin
+4. 	Felhasználók és e-mailjeik: 	SELECT f.felhasznalonev, e.email FROM FELHASZNALO f JOIN FELHASZNALO_EMAIL e ON f.felhasznalo_id = e.felhasznalo_id; 				pisti99 (pisti@example.com), kata_g (kata@example.com)
+5. 	Játékok és műfajaik: 		SELECT j.cim, m.megnevezes FROM JATEK j JOIN JATEK_MUFAJ jm ON j.jatek_id = jm.jatek_id JOIN MUFAJ m ON jm.mufaj_id = m.mufaj_id; 		Cyber Quest (RPG), Speed Drift (Verseny)
+6. 	'Cyber Quest' birtokosai: 	SELECT DISTINCT f.vezeteknev, f.keresztnev FROM FELHASZNALO f JOIN KONYVTAR k ON f.felhasznalo_id = k.felhasznalo_id JOIN JATEK j ON k.jatek_id = j.jatek_id WHERE j.cim = 'Cyber Quest'; Kiss István
+7. 	20 óránál többet játszók: 	SELECT DISTINCT f.vezeteknev, f.keresztnev FROM FELHASZNALO f JOIN KONYVTAR k ON f.felhasznalo_id = k.felhasznalo_id WHERE k.jatekido_ora > 20;`					Kiss István
